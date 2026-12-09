@@ -15,7 +15,6 @@
 'use strict';
 
 // [START bigquerymigration_v2_migrationservice_migrationworkflows_list]
-// [START bigquerymigration_migrationservice_migrationworkflows_list]
 const {MigrationServiceClient} = require('@google-cloud/bigquery-migration').v2;
 const {status} = require('@grpc/grpc-js');
 
@@ -58,7 +57,6 @@ async function listMigrationWorkflows(projectId, location = 'us') {
     }
   }
 }
-// [END bigquerymigration_migrationservice_migrationworkflows_list]
 // [END bigquerymigration_v2_migrationservice_migrationworkflows_list]
 
 module.exports = {
