@@ -1,0 +1,58 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# [START retail_v2_catalogservice_remove_catalog_attribute]
+import sys
+
+import google.api_core.exceptions
+from google.cloud import retail_v2
+
+client = retail_v2.CatalogServiceClient()
+
+
+def remove_catalog_attribute(
+    location_id: str, catalog_id: str, key: str, project_id: str
+) -> None:
+    """Use the remove_catalog_attribute method
+
+    Args:
+        location_id: The Google Cloud location (region or 'global') where the catalog is located.
+        catalog_id: The Retail catalog ID, typically 'default_catalog'.
+        key: The key of the catalog attribute to remove (for example, 'brands' or 'attributes.custom_attribute').
+        project_id: The Google Cloud project ID.
+    """
+    attributes_config = (
+        f"projects/{project_id}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig"
+    )
+
+    request = retail_v2.RemoveCatalogAttributeRequest(
+        attributes_config=attributes_config,
+        key=key,
+    )
+
+    try:
+        response = client.remove_catalog_attribute(request=request)
+        print(f"Removed catalog attribute '{key}' from: {response.name}")
+    except google.api_core.exceptions.NotFound as e:
+        print(
+            f"Error: Verify that the attribute configuration and key exist: {e}",
+            file=sys.stderr,
+        )
+    except google.api_core.exceptions.GoogleAPICallError as e:
+        print(
+            f"Error: RemoveCatalogAttribute request failed for key '{key}' in "
+            f"catalog '{catalog_id}' at location '{location_id}' in project '{project_id}': {e}",
+            file=sys.stderr,
+        )
+# [END retail_v2_catalogservice_remove_catalog_attribute]
