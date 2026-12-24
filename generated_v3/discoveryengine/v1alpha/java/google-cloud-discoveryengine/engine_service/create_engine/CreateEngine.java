@@ -1,0 +1,68 @@
+// Copyright 2026 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package com.google.cloud.discoveryengine.v1alpha;
+
+// [START discoveryengine_v1alpha_engineservice_engine_create]
+import com.google.cloud.discoveryengine.v1alpha.CollectionName;
+import com.google.cloud.discoveryengine.v1alpha.CreateEngineRequest;
+import com.google.cloud.discoveryengine.v1alpha.Engine;
+import com.google.cloud.discoveryengine.v1alpha.EngineServiceClient;
+import com.google.cloud.discoveryengine.v1alpha.IndustryVertical;
+import com.google.cloud.discoveryengine.v1alpha.SearchTier;
+import com.google.cloud.discoveryengine.v1alpha.SolutionType;
+
+public class CreateEngine {
+
+  public static void main(String[] args) throws Exception {
+    String projectId = "example-project_id";
+    String locationId = "example-location_id";
+    String collectionId = "example-collection_id";
+    String engineId = "example-engine_id";
+    createEngine(projectId, locationId, collectionId, engineId);
+  }
+
+  public static void createEngine(
+      String projectId, String locationId, String collectionId, String engineId) throws Exception {
+    try (EngineServiceClient client = EngineServiceClient.create()) {
+      String parent = CollectionName.of(projectId, locationId, collectionId).toString();
+
+      Engine.SearchEngineConfig searchEngineConfig =
+          Engine.SearchEngineConfig.newBuilder()
+              .setSearchTier(SearchTier.SEARCH_TIER_STANDARD)
+              .build();
+
+      Engine engine =
+          Engine.newBuilder()
+              .setDisplayName("Example Search Engine")
+              .setSolutionType(SolutionType.SOLUTION_TYPE_SEARCH)
+              .setIndustryVertical(IndustryVertical.GENERIC)
+              .setSearchEngineConfig(searchEngineConfig)
+              .addDataStoreIds("default_data_store")
+              .build();
+
+      CreateEngineRequest request =
+          CreateEngineRequest.newBuilder()
+              .setParent(parent)
+              .setEngine(engine)
+              .setEngineId(engineId)
+              .build();
+
+      // CreateEngine is a long-running operation; wait for it to complete.
+      Engine createdEngine = client.createEngineAsync(request).get();
+      System.out.println("Created Engine: " + createdEngine.getName());
+    }
+  }
+}
+// [END discoveryengine_v1alpha_engineservice_engine_create]
