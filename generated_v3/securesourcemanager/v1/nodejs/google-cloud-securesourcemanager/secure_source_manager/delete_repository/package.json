@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    "@google-cloud/securesourcemanager": "^0.15.0",
+    "@grpc/grpc-js": "^1.14.0"
+  }
+}
