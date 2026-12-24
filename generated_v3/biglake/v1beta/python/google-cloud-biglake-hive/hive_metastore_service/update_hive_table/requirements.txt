@@ -1,0 +1,1 @@
+google-cloud-biglake-hive==0.3.5
