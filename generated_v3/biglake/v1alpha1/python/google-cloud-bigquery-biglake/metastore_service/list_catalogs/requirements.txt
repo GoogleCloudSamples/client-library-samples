@@ -1,0 +1,1 @@
+google-cloud-bigquery-biglake==0.8.1

@@ -1,0 +1,1 @@
+google-cloud-managedkafka-schemaregistry==0.4.2
