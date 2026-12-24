@@ -1,0 +1,59 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+'use strict';
+
+// [START parametermanager_v1_parametermanager_parameterversions_list]
+
+const {ParameterManagerClient} = require('@google-cloud/parametermanager');
+const {status} = require('@grpc/grpc-js');
+
+const client = new ParameterManagerClient();
+
+/**
+ * Use the listParameterVersions method
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ * @param {string} locationId - The Google Cloud location ID.
+ * @param {string} parameterId - The caller-chosen identifier of the Parameter.
+ */
+async function listParameterVersions(projectId, locationId, parameterId) {
+  try {
+    const parent = `projects/${projectId}/locations/${locationId}/parameters/${parameterId}`;
+
+    const [parameterVersions] = await client.listParameterVersions({
+      parent,
+    });
+
+    for (const version of parameterVersions) {
+      console.log(`Parameter version: ${version.name}`);
+    }
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(
+        `Error: Check that the parameter exists and the identifier is correct: ${err.message}`
+      );
+    } else {
+      console.error(
+        `Error: ListParameterVersions request failed for parameter ${parameterId} in location ${locationId} and project ${projectId}: ${err.message}`
+      );
+    }
+  }
+}
+
+// [END parametermanager_v1_parametermanager_parameterversions_list]
+
+module.exports = { listParameterVersions };
