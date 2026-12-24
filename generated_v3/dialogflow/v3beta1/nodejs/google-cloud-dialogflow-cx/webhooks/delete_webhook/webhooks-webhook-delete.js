@@ -1,0 +1,55 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// [START dialogflow_v3beta1_webhooks_webhook_delete]
+'use strict';
+
+const {WebhooksClient} = require('@google-cloud/dialogflow-cx');
+
+/**
+ * Deletes a Dialogflow CX webhook.
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ * @param {string} locationId - The Google Cloud region where the Dialogflow CX agent is located.
+ * @param {string} agentId - The unique identifier of the Dialogflow CX agent.
+ * @param {string} webhookId - The unique identifier of the webhook to delete.
+ */
+async function deleteWebhook(projectId, locationId, agentId, webhookId) {
+  try {
+    const clientOptions = {};
+    if (locationId && locationId !== 'global') {
+      clientOptions.apiEndpoint = `${locationId}-dialogflow.googleapis.com`;
+    }
+    const client = new WebhooksClient(clientOptions);
+
+    const name = `projects/${projectId}/locations/${locationId}/agents/${agentId}/webhooks/${webhookId}`;
+
+    const request = {
+      name,
+    };
+
+    await client.deleteWebhook(request);
+    console.log(`Deleted webhook: ${name}`);
+  } catch (err) {
+    console.error(
+      `error: failed to delete webhook ${webhookId} in project ${projectId}, location ${locationId}, agent ${agentId}: ${err.message}`,
+    );
+    throw err;
+  }
+}
+
+module.exports = { deleteWebhook };
+// [END dialogflow_v3beta1_webhooks_webhook_delete]
