@@ -1,0 +1,1 @@
+google-cloud-redis-cluster==0.5.7
