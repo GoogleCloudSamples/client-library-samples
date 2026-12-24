@@ -1,0 +1,2 @@
+google-cloud-containeranalysis>=2.22.1
+grafeas
