@@ -1,0 +1,55 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+'use strict';
+
+// [START apikeys_v2_apikeys_keystring_get]
+
+const {ApiKeysClient} = require('@google-cloud/apikeys');
+const {status} = require('@grpc/grpc-js');
+
+const client = new ApiKeysClient();
+
+/**
+ * Retrieves the secret key string of an API key.
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ * @param {string} locationId - The location of the API key. API keys are global resources, so this must be 'global'.
+ * @param {string} keyId - The identifier of the API key.
+ */
+async function getKeyString(projectId, locationId, keyId) {
+  try {
+    const name = client.keyPath(projectId, locationId, keyId);
+    const [response] = await client.getKeyString({name});
+
+    console.log(`Key string: ${response.keyString}`);
+    return response.keyString;
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(
+        `Error: Check that the resource exists and the ID is correct: ${err.message}`
+      );
+    } else {
+      console.error(
+        `Error: getKeyString request failed for key ${keyId} in location ${locationId} and project ${projectId}: ${err.message}`
+      );
+    }
+  }
+}
+
+// [END apikeys_v2_apikeys_keystring_get]
+
+module.exports = { getKeyString };
