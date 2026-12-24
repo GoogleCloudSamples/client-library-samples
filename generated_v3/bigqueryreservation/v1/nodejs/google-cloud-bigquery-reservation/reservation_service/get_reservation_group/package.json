@@ -1,0 +1,9 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    "@google-cloud/bigquery-reservation": "^5.4.0"
+  }
+}

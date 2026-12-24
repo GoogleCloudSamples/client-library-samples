@@ -1,0 +1,1 @@
+google-cloud-redis==2.23.0

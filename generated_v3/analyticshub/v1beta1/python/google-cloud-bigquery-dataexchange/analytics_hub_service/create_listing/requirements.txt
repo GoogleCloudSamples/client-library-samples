@@ -1,0 +1,1 @@
+google-cloud-bigquery-data-exchange==0.9.1
