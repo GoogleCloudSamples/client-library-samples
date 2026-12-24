@@ -1,0 +1,58 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# [START apihub_v1_apihub_version_create]
+import sys
+
+import google.api_core.exceptions
+from google.cloud import apihub_v1
+
+client = apihub_v1.ApiHubClient(transport="rest")
+
+
+def create_version(
+    project_id: str, location_id: str, api_id: str, version_id: str
+) -> None:
+    """Create an API version in API Hub.
+
+    Args:
+        project_id: The Google Cloud project ID (for example, 'example-project-id').
+        location_id: The Google Cloud region where the service is located (for example, 'us-central1').
+        api_id: ID of the API (for example, 'example-api-id').
+        version_id: The user-assigned ID for the API version (for example, 'v1-0-0').
+    """
+    parent = f"projects/{project_id}/locations/{location_id}/apis/{api_id}"
+    version = apihub_v1.Version(
+        display_name="1.0.0",
+        description="Production API version 1.0.0",
+    )
+
+    try:
+        response = client.create_version(
+            parent=parent,
+            version_id=version_id,
+            version=version,
+        )
+        print(f"Resource ID: {response.name}")
+        print(f"Display Name: {response.display_name}")
+        print(f"Creation Date: {response.create_time}")
+        print(f"Description: {response.description}")
+    except google.api_core.exceptions.GoogleAPICallError as e:
+        print(
+            f"error: failed to create version {version_id!r} for api {api_id!r} "
+            f"in project {project_id!r} location {location_id!r}: {e}",
+            file=sys.stderr,
+        )
+        raise
+# [END apihub_v1_apihub_version_create]
