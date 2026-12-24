@@ -1,0 +1,65 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+'use strict';
+
+// [START retail_v2alpha_projectservice_loggingconfig_update]
+
+const {v2alpha} = require('@google-cloud/retail');
+const {status} = require('@grpc/grpc-js');
+
+const client = new v2alpha.ProjectServiceClient();
+
+/**
+ * Updates the logging configuration for a Google Cloud project.
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ */
+async function updateLoggingConfig(projectId) {
+  try {
+    const loggingConfig = {
+      name: `projects/${projectId}/loggingConfig`,
+      defaultLogGenerationRule: {
+        loggingLevel: 'LOG_WARNINGS_AND_ABOVE',
+      },
+    };
+    const updateMask = {
+      paths: ['default_log_generation_rule'],
+    };
+
+    const request = {
+      loggingConfig,
+      updateMask,
+    };
+
+    const [response] = await client.updateLoggingConfig(request);
+    console.log(`Updated logging configuration: ${response.name}`);
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(
+        `Error: Check that the project exists and the ID is correct: ${err.message}`
+      );
+    } else {
+      console.error(
+        `Error: UpdateLoggingConfig request failed for project ${projectId}: ${err.message}`
+      );
+    }
+  }
+}
+
+// [END retail_v2alpha_projectservice_loggingconfig_update]
+
+module.exports = { updateLoggingConfig };
