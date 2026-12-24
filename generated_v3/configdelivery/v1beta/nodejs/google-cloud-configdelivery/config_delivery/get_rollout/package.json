@@ -1,0 +1,9 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    "@google-cloud/configdelivery": "^0.4.0"
+  }
+}
