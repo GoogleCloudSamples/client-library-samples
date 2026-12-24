@@ -1,0 +1,64 @@
+// Copyright 2026 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// [START alloydb_v1beta_alloydbadmin_cluster_update]
+
+import (
+	"context"
+	"fmt"
+	"io"
+
+	alloydb "cloud.google.com/go/alloydb/apiv1beta"
+	alloydbpb "cloud.google.com/go/alloydb/apiv1beta/alloydbpb"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
+)
+
+// updateCluster updates the display name of an existing AlloyDB cluster.
+func updateCluster(ctx context.Context, w io.Writer, projectID string, locationID string, clusterID string) error {
+	cluster := &alloydbpb.Cluster{
+		Name:        fmt.Sprintf("projects/%s/locations/%s/clusters/%s", projectID, locationID, clusterID),
+		DisplayName: "Updated Cluster Display Name",
+	}
+	updateMask := &fieldmaskpb.FieldMask{
+		Paths: []string{"display_name"},
+	}
+
+	client, err := alloydb.NewAlloyDBAdminClient(ctx)
+	if err != nil {
+		return fmt.Errorf("NewAlloyDBAdminClient failed: %w", err)
+	}
+	defer client.Close()
+
+	req := &alloydbpb.UpdateClusterRequest{
+		UpdateMask: updateMask,
+		Cluster:    cluster,
+	}
+
+	op, err := client.UpdateCluster(ctx, req)
+	if err != nil {
+		return fmt.Errorf("failed to update cluster: %w", err)
+	}
+
+	resp, err := op.Wait(ctx)
+	if err != nil {
+		return fmt.Errorf("failed to wait for cluster update operation: %w", err)
+	}
+
+	fmt.Fprintf(w, "Updated cluster: %s\n", resp.GetName())
+	return nil
+}
+
+// [END alloydb_v1beta_alloydbadmin_cluster_update]

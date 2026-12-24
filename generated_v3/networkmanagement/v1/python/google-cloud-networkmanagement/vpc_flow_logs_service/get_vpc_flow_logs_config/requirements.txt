@@ -1,0 +1,1 @@
+google-cloud-network-management==1.40.0
