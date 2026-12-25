@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    "@google-cloud/api-gateway": "^5.5.0",
+    "@grpc/grpc-js": "^1.14.0"
+  }
+}
