@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    
+    "@google-cloud/lustre": "^0.6.0"
+  }
+}

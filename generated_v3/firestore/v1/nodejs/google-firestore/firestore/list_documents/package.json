@@ -1,0 +1,11 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    
+    "@google-cloud/firestore": "^9.4.1",
+    "@google-cloud/firestore-api": "^0.7.1"
+  }
+}
