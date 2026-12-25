@@ -1,0 +1,50 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# [START retail_v2alpha_catalogservice_defaultbranch_get]
+import sys
+
+import google.api_core.exceptions
+from google.cloud import retail_v2alpha
+
+client = retail_v2alpha.CatalogServiceClient()
+
+
+def get_default_branch(project_id: str, location_id: str, catalog_id: str) -> None:
+    """Use the get_default_branch method
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The location of the catalog, typically 'global'.
+        catalog_id: The ID of the catalog, typically 'default_catalog'.
+    """
+    catalog = f"projects/{project_id}/locations/{location_id}/catalogs/{catalog_id}"
+
+    try:
+        request = retail_v2alpha.GetDefaultBranchRequest(catalog=catalog)
+        response = client.get_default_branch(request=request)
+
+        print(f"Default branch: {response.branch}")
+    except google.api_core.exceptions.NotFound as e:
+        print(
+            f"Error: Check that the catalog exists and the ID is correct: {e}",
+            file=sys.stderr,
+        )
+    except google.api_core.exceptions.GoogleAPICallError as e:
+        print(
+            f"Error: GetDefaultBranch request failed for catalog {catalog_id} "
+            f"in project {project_id} (location {location_id}): {e}",
+            file=sys.stderr,
+        )
+# [END retail_v2alpha_catalogservice_defaultbranch_get]
