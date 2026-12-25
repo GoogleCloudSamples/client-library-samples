@@ -1,0 +1,47 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# [START translate_v3_translationservice_dataset_get]
+import sys
+
+import google.api_core.exceptions
+from google.cloud import translate_v3
+
+client = translate_v3.TranslationServiceClient()
+
+
+def get_dataset(project_id: str, location_id: str, dataset_id: str) -> None:
+    """Retrieves dataset details from TranslationService.
+
+    Args:
+        project_id: The Google Cloud project ID hosting the dataset.
+        location_id: The regional location where the dataset exists.
+        dataset_id: The translation dataset ID to retrieve.
+    """
+    name = f"projects/{project_id}/locations/{location_id}/datasets/{dataset_id}"
+    request = translate_v3.GetDatasetRequest(name=name)
+
+    try:
+        response = client.get_dataset(request=request)
+        print(f"Dataset name: {response.name}")
+        print(f"Display name: {response.display_name}")
+        print(f"Source language code: {response.source_language_code}")
+        print(f"Target language code: {response.target_language_code}")
+    except google.api_core.exceptions.GoogleAPICallError as e:
+        print(
+            f"error: failed to get dataset {dataset_id} in project {project_id} location {location_id}: {e}",
+            file=sys.stderr,
+        )
+        raise
+# [END translate_v3_translationservice_dataset_get]
