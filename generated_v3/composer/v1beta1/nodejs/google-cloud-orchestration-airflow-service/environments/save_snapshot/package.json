@@ -1,0 +1,9 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "Google Cloud Platform Code Samples 🎒",
+  
+  "dependencies": {
+    "@google-cloud/orchestration-airflow": "^5.2.0"
+  }
+}
